@@ -1,0 +1,183 @@
+<!doctype html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="theme-color" content="#120a26">
+<link rel="icon" type="image/png" href="/favicon.png">
+<link rel="apple-touch-icon" href="/apple-touch-icon.png">
+<title>sidefaction — جهّز مقطعك قبل الرفع على تيك توك</title>
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Tajawal:wght@400;500;700;800;900&display=swap" rel="stylesheet">
+<style>
+/* خط ثمانية: لا تفعّل هذا الجزء إلا بعد موافقة ثمانية على الاستضافة.
+   حط الملفات في مجلد fonts ثم احذف علامتي التعليق (البداية والنهاية) وعدّل أسماء الملفات لو اختلفت.
+@font-face{font-family:Thmanyah;src:url(/fonts/thmanyah-regular.woff2) format("woff2"),url(/fonts/thmanyah-regular.otf) format("opentype");font-weight:400;font-style:normal;font-display:swap}
+@font-face{font-family:Thmanyah;src:url(/fonts/thmanyah-bold.woff2) format("woff2"),url(/fonts/thmanyah-bold.otf) format("opentype");font-weight:700 900;font-style:normal;font-display:swap}
+*/
+:root{--f:Thmanyah,'ثمانية',Tajawal,system-ui,sans-serif;
+--bg:#120a26;--card:#1b1236;--card2:#22174a;--line:#3a2a6b;--ink:#f4efff;--mute:#a99bcb;
+--acc:#8b5cf6;--acc2:#c084fc;--bad:#ff7a93;--ok:#5eead4;color-scheme:dark}
+/* للتحويل للأزرق غيّر --acc و --acc2 مثلاً: #3b82f6 و #60a5fa */
+*{box-sizing:border-box}html,body{margin:0}
+body{font-family:var(--f);color:var(--ink);min-height:100vh;padding:env(safe-area-inset-top) 16px calc(env(safe-area-inset-bottom) + 24px);
+background:radial-gradient(70% 380px at 50% 0,rgba(139,92,246,.38),transparent 70%),
+linear-gradient(rgba(255,255,255,.035) 1px,transparent 1px) 0 0/38px 38px,
+linear-gradient(90deg,rgba(255,255,255,.035) 1px,transparent 1px) 0 0/38px 38px,var(--bg)}
+main{max-width:480px;margin:0 auto;padding:34px 0 10px}
+.brand{display:flex;align-items:center;gap:10px;justify-content:center;font-weight:900;font-size:20px;margin-bottom:22px}
+.brand img{width:64px;height:64px;border-radius:50%;filter:drop-shadow(0 6px 18px rgba(139,92,246,.55))}
+.brand i{font-style:normal;background:linear-gradient(135deg,var(--acc),var(--acc2));padding:3px 9px;border-radius:8px;font-size:13px;direction:ltr}
+h1{font-size:34px;line-height:1.35;font-weight:900;text-align:center;margin:0 0 18px}
+h1 em{font-style:normal;display:block;background:linear-gradient(90deg,var(--acc2),var(--acc));-webkit-background-clip:text;background-clip:text;color:transparent}
+.pills{display:flex;gap:8px;justify-content:center;flex-wrap:wrap;margin-bottom:16px}
+.pill{border:1px solid var(--line);background:rgba(255,255,255,.04);padding:8px 14px;border-radius:999px;font-weight:700;font-size:13px;color:var(--mute)}
+.pill.on{background:linear-gradient(135deg,var(--acc),var(--acc2));border-color:transparent;color:#fff;box-shadow:0 8px 26px -10px var(--acc)}
+.lead{text-align:center;color:var(--mute);line-height:1.9;margin:0 0 22px}
+.panel{background:linear-gradient(180deg,var(--card2),var(--card));border:1px solid var(--line);border-radius:20px;padding:14px;box-shadow:0 24px 60px -30px #000,0 0 0 1px rgba(139,92,246,.08) inset;margin-bottom:16px}
+.tabs{display:grid;grid-template-columns:repeat(3,1fr);gap:6px;background:rgba(0,0,0,.28);border:1px solid var(--line);border-radius:14px;padding:6px;margin-bottom:12px;direction:ltr}
+.tab{border:1px solid transparent;background:transparent;color:var(--mute);font:700 14px var(--f);padding:12px 6px;border-radius:10px;cursor:pointer;position:relative}
+.tab[aria-selected=true]{color:var(--ink);background:rgba(139,92,246,.18);border-color:var(--acc);box-shadow:0 0 22px -6px var(--acc)}
+.tab[aria-selected=true]::before{content:"";position:absolute;top:7px;left:8px;width:6px;height:6px;border-radius:50%;background:var(--ok);box-shadow:0 0 8px var(--ok)}
+.hint{text-align:center;color:var(--mute);font-size:12.5px;margin:0 0 12px}
+.drop,.gate{display:block;border:2px dashed var(--line);border-radius:16px;padding:26px 16px;text-align:center;background:rgba(0,0,0,.18)}
+.drop{cursor:pointer}.drop:hover{border-color:var(--acc)}
+.ico{width:52px;height:52px;margin:0 auto 12px;border-radius:50%;display:grid;place-items:center;background:rgba(139,92,246,.18);border:1px solid var(--acc);color:var(--acc2)}
+.drop b,.gate b{display:block;font-size:17px;font-weight:800}
+.drop span,.gate span{display:block;color:var(--mute);font-size:13px;margin-top:6px}
+input[type=text]{width:100%;margin-top:14px;background:rgba(0,0,0,.3);border:1px solid var(--line);color:var(--ink);border-radius:12px;padding:14px;font:800 18px var(--f);letter-spacing:2px;text-align:center;direction:ltr}
+input:focus,button:focus-visible,summary:focus-visible,.tab:focus-visible,.drop:focus-within{outline:2px solid var(--acc2);outline-offset:2px}
+.btn,.go{display:block;width:100%;border:0;border-radius:12px;padding:14px;margin-top:12px;background:linear-gradient(135deg,var(--acc),var(--acc2));color:#fff;font:800 17px var(--f);cursor:pointer;text-align:center;text-decoration:none;transition:filter .15s,transform .15s}
+.btn:hover,.go:hover{filter:brightness(1.1)}.btn:active,.go:active{transform:scale(.98)}
+.btn:disabled,.go:disabled{opacity:.45;cursor:default}
+.btn.ghost{background:transparent;border:1px solid var(--line);color:var(--ink)}
+.err{color:var(--bad);min-height:22px;margin:10px 0 0;font-weight:500;text-align:center;font-size:14px}
+.note{display:flex;gap:10px;align-items:flex-start;border:1px solid var(--line);border-radius:14px;padding:12px 14px;margin-top:12px;color:var(--mute);font-size:13.5px;line-height:1.8}
+.note::before{content:"i";flex:none;width:20px;height:20px;border-radius:50%;border:1px solid var(--acc);color:var(--acc2);display:grid;place-items:center;font:700 12px var(--f);margin-top:3px}
+.note b{color:var(--ink)}
+.sec{margin:0 0 4px;padding:6px 4px 12px;font-size:20px;font-weight:900}.sec small{display:block;color:var(--mute);font-size:13px;font-weight:400;margin-top:2px}
+.step{display:flex;gap:14px;align-items:flex-start;background:rgba(0,0,0,.22);border:1px solid var(--line);border-radius:14px;padding:14px;margin-bottom:8px}
+.step .n{flex:none;width:38px;height:38px;border-radius:50%;border:1px solid var(--line);display:grid;place-items:center;font-weight:800;color:var(--acc2);background:rgba(139,92,246,.1)}
+.step.hot .n{background:linear-gradient(135deg,var(--acc),var(--acc2));color:#fff;border-color:transparent;box-shadow:0 0 22px -4px var(--acc)}
+.step h3{margin:0 0 4px;font-size:16px;font-weight:800}.step p{margin:0;color:var(--mute);font-size:13.5px;line-height:1.8}
+.tag{font-size:11px;font-weight:700;border:1px solid var(--acc);color:var(--acc2);border-radius:999px;padding:1px 8px;margin-inline-start:6px}
+details{border-bottom:1px solid var(--line);padding:2px 4px}details:last-child{border:0}
+summary{list-style:none;cursor:pointer;padding:16px 0;font-weight:700;display:flex;justify-content:space-between;gap:10px}
+summary::-webkit-details-marker{display:none}summary::after{content:"+";color:var(--acc2);font-size:20px;line-height:1}
+details[open] summary::after{content:"−"}details p{margin:0 0 16px;color:var(--mute);line-height:1.9;font-size:14px}
+footer{text-align:center;color:var(--mute);font-size:12px;padding:8px 0 0}
+footer.soc{display:flex;flex-direction:column;align-items:center;gap:10px;padding:14px 0 6px;font-size:16px;font-weight:800;color:var(--ink)}
+footer.soc a{display:flex;align-items:center;gap:10px;padding:8px 18px 8px 10px;border-radius:999px;color:var(--ink);text-decoration:none;background:rgba(139,92,246,.18);border:1px solid var(--acc);font-size:15px;transition:transform .15s,box-shadow .15s}
+footer.soc a i{width:32px;height:32px;border-radius:50%;display:grid;place-items:center;color:var(--acc2);background:rgba(0,0,0,.3)}
+footer.soc a b{font-weight:800}
+footer.soc a:hover{box-shadow:0 0 22px -4px var(--acc);transform:translateY(-2px)}
+footer.soc a:focus-visible{outline:2px solid var(--acc2);outline-offset:3px}
+/* الأداة بعد التفعيل */
+.topline{display:flex;justify-content:space-between;align-items:center;margin:2px 4px 12px;font-size:13px}.topline .ok{color:var(--ok);font-weight:700}.topline .swap{font:700 13px var(--f);color:var(--ink);background:rgba(139,92,246,.18);border:1px solid var(--acc);border-radius:999px;padding:7px 14px;cursor:pointer;transition:filter .15s}.topline .swap:hover{filter:brightness(1.2)}
+.grid{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-top:6px}
+.grid div{background:rgba(0,0,0,.25);border:1px solid var(--line);border-radius:12px;padding:10px;font-size:13px;color:var(--mute)}
+.grid b{display:block;color:var(--ink);font-size:16px;direction:ltr;text-align:right;margin-top:2px}
+.modes{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-top:12px}
+.modes label{border:1px solid var(--line);border-radius:12px;padding:12px;text-align:center;cursor:pointer;font-weight:800}
+.modes input{display:none}.modes label:has(input:checked){border-color:var(--acc);background:rgba(139,92,246,.2)}
+.modes span{display:block;font-weight:400;font-size:12px;color:var(--mute);margin-top:3px}
+.bar{height:6px;background:var(--line);border-radius:6px;overflow:hidden;margin-top:12px}.bar i{display:block;height:100%;width:0;background:linear-gradient(90deg,var(--acc),var(--acc2));transition:width .2s}
+.okt{color:var(--ok);font-weight:800}.warn{color:var(--bad);font-size:14px;line-height:1.7}
+/* بعد التفعيل: تختفي الصفحة التعريفية وتبقى الأداة بس */
+body.in .land{display:none}
+body.in main{padding-top:22px}
+@media (prefers-reduced-motion:reduce){*{transition:none!important}}
+@media (max-width:380px){h1{font-size:29px}}
+</style>
+</head>
+<body>
+<main>
+  <div class="brand"><img src="/logo.png" alt="" width="64" height="64"><span dir="ltr">sidefaction</span> <i>60fps</i></div>
+  <h1 class="land">جهّز مقطعك قبل الرفع<em>على تيك توك</em></h1>
+  <div class="pills land"><span class="pill on">60 و120 فريم</span><span class="pill">من جوالك</span><span class="pill">بدون رفع لسيرفر</span></div>
+  <p class="lead land">جهّز الفيديو بضغطة وحدة وارفعه من صفحة رفع تيك توك، بجودته وفريماته.</p>
+
+  <section class="panel" aria-label="الأداة">
+    <div class="tabs" role="tablist">
+      <button class="tab" role="tab" data-d="apple" aria-selected="false">Apple</button>
+      <button class="tab" role="tab" data-d="android" aria-selected="false">Android</button>
+      <button class="tab" role="tab" data-d="pc" aria-selected="true">PC</button>
+    </div>
+    <p class="hint land">يتحدد جهازك تلقائياً، وتقدر تغيّره</p>
+    <div id="slot">
+      <div class="gate">
+        <div class="ico"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="4" y="10" width="16" height="11" rx="2"/><path d="M8 10V7a4 4 0 0 1 8 0v3"/></svg></div>
+        <b>أدخل مفتاحك لتفعيل الأداة</b>
+        <span>المفتاح يشتغل على جهاز واحد بس</span>
+        <input id="key" type="text" placeholder="XXXX-XXXX-XXXX-XXXX" autocomplete="off" autocapitalize="characters" spellcheck="false">
+        <button class="go" id="go">فعّل المفتاح</button>
+        <p class="err" id="err" role="alert"></p>
+      </div>
+    </div>
+    <div class="note" id="note"></div>
+  </section>
+
+
+  <section class="panel land">
+    <h2 class="sec">الطريقة في 5 خطوات<small>من جوالك وتخلص بدقايق</small></h2>
+    <div class="step"><div class="n">1</div><div><h3>صدّر الفيديو</h3><p>60 أو 120 فريم من الكاميرا أو CapCut، بأي صيغة. ويفضّل يكون فيه صوت.</p></div></div>
+    <div class="step"><div class="n">2</div><div><h3>اختر الفيديو هنا</h3><p>اسحبه للأداة أو اختره من جهازك.</p></div></div>
+    <div class="step hot"><div class="n">3</div><div><h3>جهّزه<span class="tag">تلقائي</span></h3><p>ضغطة وحدة وتخلص بثواني، والتجهيز كله داخل جهازك.</p></div></div>
+    <div class="step"><div class="n">4</div><div><h3>احفظه</h3><p>اختر مكان الحفظ، أو ينحفظ في التنزيلات.</p></div></div>
+    <div class="step"><div class="n">5</div><div><h3>ارفعه على تيك توك</h3><p>من زر «ارفعه على تيك توك». خلّ الخصوصية <b>«الجميع»</b> وانشره زي ما هو بدون أي تعديل داخل تيك توك.</p></div></div>
+  </section>
+
+  <section class="panel land">
+    <h2 class="sec">أسئلة شائعة</h2>
+    <details><summary>صورته 60 والأداة تقول 30!</summary><p>على الآيفون لا تختاره من مكتبة الصور مباشرة، لأن المكتبة تحوّله لـ30. من تطبيق الصور اضغط مشاركة ثم «حفظ في الملفات»، واختره من هناك.</p></details>
+    <details><summary>ليش الأفضل يكون فيه صوت؟</summary><p>الطريقة مجرّبة على مقاطع فيها صوت. صدّره من CapCut مع أي صوت ولو خفيف.</p></details>
+    <details><summary>هل المقطع ينرفع لسيرفر؟</summary><p>لا. التجهيز كله يصير داخل جوالك، والمقطع يروح من جوالك لتيك توك مباشرة.</p></details>
+    <details><summary>هل المفتاح يشتغل على أكثر من جهاز؟</summary><p>لا، المفتاح ينربط بأول جهاز يفعّله. لو غيّرت جوالك تواصل مع البائع ويفك لك الربط.</p></details>
+    <details><summary>وش الفرق بين الوضعين؟</summary><p><b>جودة عالية</b> للمقاطع 60 فريم، و<b>نعومة 120</b> للمقاطع 120 فريم. اختر اللي يناسب فيديوك.</p></details>
+  </section>
+  <footer class="soc"><span>حساباتي</span><a href="https://www.tiktok.com/@sidef00" target="_blank" rel="noopener" aria-label="حسابي في تيك توك @sidef00"><i><svg width="20" height="20" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12.525.02c1.31-.02 2.61-.01 3.91-.02.08 1.53.63 3.09 1.75 4.17 1.12 1.11 2.7 1.62 4.24 1.79v4.03c-1.44-.05-2.89-.35-4.2-.97-.57-.26-1.1-.59-1.62-.93-.01 2.92.01 5.84-.02 8.75-.08 1.4-.54 2.79-1.35 3.94-1.31 1.92-3.58 3.17-5.91 3.21-1.43.08-2.86-.31-4.08-1.03-2.02-1.19-3.44-3.37-3.65-5.71-.02-.5-.03-1-.01-1.49.18-1.9 1.12-3.72 2.58-4.96 1.66-1.44 3.98-2.13 6.15-1.72.02 1.48-.04 2.96-.04 4.44-.99-.32-2.15-.23-3.02.37-.63.41-1.11 1.04-1.36 1.75-.21.51-.15 1.07-.14 1.61.24 1.64 1.82 3.02 3.5 2.87 1.12-.01 2.19-.66 2.77-1.61.19-.33.4-.67.41-1.06.1-1.79.06-3.57.07-5.36.01-4.03-.01-8.05.02-12.07z"/></svg></i><b dir="ltr">@sidef00</b></a></footer>
+</main>
+<script>
+if(localStorage.getItem('mp_key'))document.body.classList.add('in');
+const $=s=>document.querySelector(s);
+const NOTES={
+ pc:'<span><b>كمبيوتر:</b> اسحب الفيديو أو اخترْه. بعد التجهيز احفظه وارفعه من <b>TikTok Studio</b> في المتصفح.</span>',
+ apple:'<span><b>آيفون:</b> لا تختار الفيديو من الصور. احفظه أول في تطبيق <b>الملفات</b> (مشاركة ← حفظ في الملفات) ثم اخترْه من هنا.</span>',
+ android:'<span><b>أندرويد:</b> ارفع من <b>كروم</b> مو من تطبيق تيك توك، لأن التطبيق يضغط المقطع. اختر الملف من التنزيلات.</span>'};
+function setDev(d){document.querySelectorAll('.tab').forEach(t=>t.setAttribute('aria-selected',t.dataset.d===d));$('#note').innerHTML=NOTES[d];window.__DEV_KIND=d}
+document.querySelectorAll('.tab').forEach(t=>t.onclick=()=>setDev(t.dataset.d));
+const ua=navigator.userAgent;
+setDev(/iPhone|iPad|iPod/.test(ua)||(/Mac/.test(ua)&&navigator.maxTouchPoints>1)?'apple':/Android/.test(ua)?'android':'pc');
+
+const ck=n=>(document.cookie.match('(?:^|; )'+n+'=([^;]*)')||[])[1];
+function dev(){let id=localStorage.getItem('mp_id')||ck('mp_id');
+  if(!id){id=(crypto.randomUUID?crypto.randomUUID():[...crypto.getRandomValues(new Uint8Array(16))].map(x=>x.toString(16).padStart(2,'0')).join(''))+'x'}
+  try{localStorage.setItem('mp_id',id)}catch(e){}
+  document.cookie='mp_id='+id+';max-age=34560000;path=/;SameSite=Lax;Secure';
+  try{navigator.storage&&navigator.storage.persist&&navigator.storage.persist()}catch(e){}
+  return id}
+const DEV=dev();
+async function post(p,b){const r=await fetch(p,{method:'POST',headers:{'content-type':'application/json'},body:JSON.stringify(b)});return r.json()}
+async function boot(key){
+  const r=await fetch('/api/tool',{headers:{'x-key':key,'x-dev':DEV},cache:'no-store'});
+  if(!r.ok){const j=await r.json().catch(()=>({}));throw new Error(j.msg||'تعذر التحميل')}
+  const code=await r.text();
+  for(const s of ['/vendor/ffmpeg.js','/vendor/util.js'])await new Promise((ok,no)=>{const e=document.createElement('script');e.src=s;e.onload=ok;e.onerror=no;document.head.appendChild(e)});
+  const b=URL.createObjectURL(new Blob([code],{type:'text/javascript'}));
+  window.__MP={key,logout(){localStorage.removeItem('mp_key');location.reload()}};
+  const s=document.createElement('script');s.src=b;document.body.appendChild(s);document.body.classList.add('in');window.scrollTo(0,0);
+}
+async function activate(key){
+  $('#err').textContent='';$('#go').disabled=true;
+  try{const j=await post('/api/activate',{key,dev:DEV});
+    if(!j.ok)throw new Error(j.msg);
+    localStorage.setItem('mp_key',key);await boot(key)}
+  catch(e){$('#err').textContent=e.message||'صار خطأ، حاول مرة ثانية';$('#go').disabled=false}
+}
+$('#go').onclick=()=>activate($('#key').value);
+$('#key').addEventListener('keydown',e=>e.key==='Enter'&&activate(e.target.value));
+const saved=localStorage.getItem('mp_key');
+if(saved)boot(saved).catch(e=>{localStorage.removeItem('mp_key');document.body.classList.remove('in');$('#err').textContent=e.message});
+</script>
+</body>
+</html>
